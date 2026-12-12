@@ -1,70 +1,19 @@
-import { useEffect, useState } from "react";
-
-const slides = [
-  {
-    src: "/assets/agat/loja/fachada.png",
-    titulo: "Roupas em geral, buquês e cestas",
-    texto: "Tudo em um só lugar, com atendimento de verdade.",
-  },
-  {
-    src: "/assets/agat/loja/banner-som.png",
-    titulo: "Mensagens ao vivo e pelo telefone",
-    texto: "Surpreenda quem você ama com uma serenata.",
-  },
-  {
-    src: "/assets/agat/produtos/cesta-01.png",
-    titulo: "Cestas e presentes personalizados",
-    texto: "Monte do seu jeito e mande o pedido pelo WhatsApp.",
-  },
-];
-
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import hero from "@/assets/collection.jpg.asset.json";
 export function HeroCarousel() {
-  const [i, setI] = useState(0);
-
-  useEffect(() => {
-    const t = setInterval(() => setI((v) => (v + 1) % slides.length), 5000);
-    return () => clearInterval(t);
-  }, []);
-
-  return (
-    <div className="relative overflow-hidden rounded-2xl border border-border bg-card">
-      <div className="relative aspect-[16/10] sm:aspect-[21/9]">
-        {slides.map((s, idx) => (
-          <img
-            key={s.src}
-            src={s.src}
-            alt={s.titulo}
-            width={1600}
-            height={900}
-            loading={idx === 0 ? "eager" : "lazy"}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
-              idx === i ? "opacity-100" : "opacity-0"
-            }`}
-          />
-        ))}
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
-          <h2 className="max-w-2xl text-2xl leading-tight font-semibold sm:text-4xl">
-            {slides[i].titulo}
-          </h2>
-          <p className="mt-2 max-w-xl text-sm text-muted-foreground sm:text-base">
-            {slides[i].texto}
-          </p>
-        </div>
-      </div>
-
-      <div className="absolute top-4 right-4 flex gap-2">
-        {slides.map((s, idx) => (
-          <button
-            key={s.src}
-            aria-label={`Ir para imagem ${idx + 1}`}
-            onClick={() => setI(idx)}
-            className={`h-2.5 rounded-full transition-all ${
-              idx === i ? "w-7 bg-primary" : "w-2.5 bg-foreground/40"
-            }`}
-          />
-        ))}
+  return <section className="perfume-hero">
+    <img src={hero.url} alt="Coleção O.U.i Madeleine 862 com três frascos de perfume e tampas douradas" className="hero-photograph" fetchPriority="high"/>
+    <div className="hero-shade"/>
+    <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-6 sm:px-10">
+      <div className="hero-copy">
+        <p className="mb-6 flex items-center gap-3 text-[10px] font-medium uppercase text-primary"><span className="h-px w-9 bg-primary"/>Uma nova essência</p>
+        <h1 className="font-display text-5xl leading-[1.02] font-normal sm:text-7xl">Eduardo<br/>e <em className="text-primary">Borges</em></h1>
+        <p className="mt-5 text-xs uppercase text-foreground/80">Perfumaria</p>
+        <p className="mt-6 max-w-xs text-sm leading-relaxed text-foreground/75">Fragrâncias que revelam quem você é.<br/>Encontre a sua assinatura com O.U.i Paris.</p>
+        <div className="mt-8 flex flex-wrap gap-3"><Button asChild className="h-11 px-5"><a href="#catalogo">Explorar fragrâncias <ArrowDown/></a></Button><Button asChild variant="ghost" className="h-11 text-foreground"><a href="#catalogo-digital">Ver catálogo <ArrowUpRight/></a></Button></div>
       </div>
     </div>
-  );
+    <div className="hero-caption"><span>O.U.i PARIS</span><span className="text-foreground/70">Madeleine 862 · Coleção</span></div>
+  </section>;
 }

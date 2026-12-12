@@ -30,7 +30,7 @@ export function ProductDialog({
               width={1024}
               height={1024}
               loading="lazy"
-              className="aspect-square w-full rounded-xl object-cover"
+              className="aspect-square w-full rounded-md object-contain bg-[var(--image-surface)]"
             />
             <DialogHeader>
               <span className="text-[11px] tracking-widest text-primary uppercase">
@@ -57,7 +57,7 @@ export function ProductDialog({
                   onClose();
                 }}
               >
-                <Plus className="mr-1 h-4 w-4" /> Adicionar ao carrinho
+                <Plus className="mr-1 h-4 w-4" /> Adicionar à sacola
               </Button>
               <Button variant="outline" onClick={() => alternarFavorito(produto.id)}>
                 <Heart

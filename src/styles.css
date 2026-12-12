@@ -1,103 +1,49 @@
 @import "tailwindcss" source(none);
-@source "../src";
 @import "tw-animate-css";
-
+@source "../src";
 @custom-variant dark (&:is(.dark *));
-
-/*
- * Design system ÁGAT — vermelho, preto e branco.
- */
-
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
-  --color-whats: var(--whats);
-  --font-display: "Playfair Display", Georgia, serif;
-  --font-sans: "Inter", system-ui, sans-serif;
-  --shadow-glow: 0 0 0 1px oklch(0.55 0.22 25 / 0.35), 0 18px 40px -18px oklch(0.55 0.22 25 / 0.55);
+ --radius-sm: calc(var(--radius) - 4px); --radius-md: calc(var(--radius) - 2px); --radius-lg: var(--radius); --radius-xl: calc(var(--radius) + 4px); --radius-2xl: calc(var(--radius) + 8px); --radius-3xl: calc(var(--radius) + 12px);
+ --color-background: var(--background); --color-foreground: var(--foreground); --color-card: var(--card); --color-card-foreground: var(--card-foreground); --color-popover: var(--popover); --color-popover-foreground: var(--popover-foreground);
+ --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground); --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground); --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground); --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground); --color-destructive: var(--destructive); --color-destructive-foreground: var(--destructive-foreground); --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring); --color-ring-offset-background: var(--background); --color-whats: var(--whats);
+ --font-display: "Cormorant Garamond", Georgia, serif; --font-sans: "Manrope", system-ui, sans-serif;
 }
-
 :root {
-  --radius: 0.75rem;
-  --background: oklch(0.14 0.01 20);
-  --foreground: oklch(0.98 0 0);
-  --card: oklch(0.19 0.015 20);
-  --card-foreground: oklch(0.98 0 0);
-  --popover: oklch(0.17 0.015 20);
-  --popover-foreground: oklch(0.98 0 0);
-  --primary: oklch(0.55 0.23 27);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.24 0.02 20);
-  --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.24 0.015 20);
-  --muted-foreground: oklch(0.72 0.01 20);
-  --accent: oklch(0.3 0.05 25);
-  --accent-foreground: oklch(0.99 0 0);
-  --destructive: oklch(0.58 0.24 27);
-  --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.3 0.02 20);
-  --input: oklch(0.3 0.02 20);
-  --ring: oklch(0.55 0.23 27);
-  --whats: oklch(0.68 0.17 150);
+ --radius: .5rem;
+ --background: oklch(.185 .048 310); --foreground: oklch(.96 .009 85); --card: oklch(.225 .048 310); --card-foreground: var(--foreground); --popover: oklch(.225 .048 310); --popover-foreground: var(--foreground);
+ --primary: oklch(.79 .10 85); --primary-foreground: oklch(.20 .04 310); --secondary: oklch(.26 .053 310); --secondary-foreground: var(--foreground); --muted: oklch(.27 .04 310); --muted-foreground: oklch(.73 .021 310); --accent: oklch(.32 .055 310); --accent-foreground: var(--foreground); --destructive: oklch(.65 .20 25); --destructive-foreground: var(--foreground); --border: oklch(.40 .045 310 / .5); --input: var(--border); --ring: var(--primary); --whats: oklch(.68 .17 150);
+ --image-surface: oklch(.965 .005 85); --hero-scrim: oklch(.17 .065 310 / .78); --hero-shadow: oklch(.13 .025 310 / .35);
 }
-
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
-
-  body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-    font-family: var(--font-sans);
-  }
-
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-display);
-  }
+ * { border-color: var(--border); letter-spacing: 0; }
+ html { scroll-behavior: smooth; }
+ body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
+ h1,h2,h3 { font-family: var(--font-display); }
+ button,a,input { -webkit-tap-highlight-color: transparent; }
+ ::selection { background: var(--primary); color: var(--primary-foreground); }
 }
-
-@utility text-gradient-red {
-  background-image: linear-gradient(
-    100deg,
-    oklch(0.99 0 0) 10%,
-    oklch(0.6 0.24 27) 55%,
-    oklch(0.99 0 0) 95%
-  );
-  background-clip: text;
-  color: transparent;
+.brand-monogram { display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid var(--primary); width: 44px; height: 44px; color: var(--primary); font: 25px var(--font-display); border-radius: 50%; }
+.brand-monogram span { font-size: 13px; margin-inline: 1px; }
+.count-badge { position:absolute; top:-5px; right:-5px; min-width:17px; height:17px; border-radius:50%; background:var(--primary); color:var(--primary-foreground); display:grid; place-items:center; font-size:9px; padding-inline:3px; }
+.perfume-hero { position:relative; height:560px; overflow:hidden; background:var(--secondary); }
+.hero-photograph { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 37%; }
+.hero-shade { position:absolute; inset:0; background:var(--hero-shadow); }
+.hero-shade::after { content:""; position:absolute; inset:0 51% 0 0; background:var(--hero-scrim); }
+.hero-copy { width:48%; padding-block:35px; }
+.hero-caption { position:absolute; right:35px; bottom:25px; display:flex; flex-direction:column; align-items:flex-end; gap:5px; font-size:10px; background:var(--hero-shadow); padding:10px 15px; }
+.product-image { aspect-ratio:4/5; background:var(--image-surface); }
+.catalog-cover { position:relative; overflow:hidden; height:280px; max-width:240px; border-radius:4px; background:var(--image-surface); }
+.catalog-cover img { width:100%; height:100%; object-fit:contain; }
+.catalog-cover > span { position:absolute; left:15px; bottom:15px; font-family:var(--font-display); font-size:30px; background:var(--background); padding:4px 12px; color:var(--primary); }
+.catalog-cover small { display:block; font-family:var(--font-sans); font-size:8px; text-align:center; }
+@media(min-width:1400px) { .perfume-hero { height:610px; } }
+@media(max-width:639px) {
+ .perfume-hero { height:550px; }
+ .hero-photograph { object-position:65% 32%; }
+ .hero-shade::after { right:0; background:var(--hero-scrim); opacity:.9; }
+ .hero-copy { width:100%; }
+ .hero-caption { right:18px; bottom:15px; }
+ .product-image { aspect-ratio:3/4; }
+ .catalog-cover { height:220px; max-width:none; }
 }
-
-@utility surface-red {
-  background-image: radial-gradient(
-    120% 100% at 50% 0%,
-    oklch(0.32 0.12 27 / 0.65) 0%,
-    oklch(0.14 0.01 20) 65%
-  );
-}
+@media(prefers-reduced-motion:reduce) { html {scroll-behavior:auto;} *,*::before,*::after {transition-duration:0s!important; animation-duration:0s!important;} }

@@ -8,8 +8,8 @@ import {
   type ReactNode,
 } from "react";
 
-const CART_KEY = "agat:carrinho";
-const FAV_KEY = "agat:favoritos";
+const CART_KEY = "eduardo-borges:carrinho";
+const FAV_KEY = "eduardo-borges:favoritos";
 
 type CartItem = { id: string; qtd: number };
 

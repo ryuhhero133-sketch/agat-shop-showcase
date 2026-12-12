@@ -8,7 +8,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { whatsappLink } from "@/lib/agat-config";
+import { agatConfig, whatsappLink } from "@/lib/agat-config";
 import { useAgatStore } from "@/lib/agat-store";
 import { produtos } from "@/lib/products";
 import { montarMensagemPedido } from "@/lib/whatsapp-order";
@@ -28,7 +28,7 @@ export function CartSheet({
     const link = whatsappLink(mensagem);
     if (!link) {
       toast.error("WhatsApp ainda não configurado", {
-        description: "Informe o número da loja nas configurações do site.",
+        description: "O novo contato da loja será disponibilizado em breve.",
       });
       return;
     }
@@ -39,7 +39,7 @@ export function CartSheet({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent className="flex w-full flex-col gap-0 sm:max-w-md">
         <SheetHeader>
-          <SheetTitle>Meu pedido</SheetTitle>
+          <SheetTitle>Minha sacola</SheetTitle>
           <SheetDescription>
             Escolha as quantidades e envie o pedido pelo WhatsApp.
           </SheetDescription>
@@ -48,7 +48,7 @@ export function CartSheet({
         <div className="flex-1 space-y-3 overflow-y-auto px-4 pb-4">
           {carrinho.length === 0 && (
             <p className="py-10 text-center text-sm text-muted-foreground">
-              Seu carrinho está vazio.
+              Sua sacola está vazia.
             </p>
           )}
 
@@ -109,17 +109,18 @@ export function CartSheet({
             className="w-full"
             size="lg"
             onClick={enviarPedido}
-            disabled={carrinho.length === 0}
+            disabled={carrinho.length === 0 || !agatConfig.whatsapp}
           >
             ENVIAR PEDIDO PELO WHATSAPP
           </Button>
+          {!agatConfig.whatsapp && <p className="text-center text-xs text-muted-foreground">Novo WhatsApp em breve.</p>}
           <Button
             variant="outline"
             className="w-full"
             onClick={limpar}
             disabled={carrinho.length === 0}
           >
-            Limpar carrinho
+            Limpar sacola
           </Button>
         </div>
       </SheetContent>

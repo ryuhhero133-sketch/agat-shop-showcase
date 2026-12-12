@@ -1,94 +1,47 @@
-export type Produto = {
-  id: string;
-  nome: string;
-  categoria: string;
-  descricao: string;
-  detalhes: string[];
-  imagem: string;
-};
+import a0 from "@/assets/madeleine.jpg.asset.json";
+import a1 from "@/assets/pistacherie.jpg.asset.json";
+import a2 from "@/assets/chocolatine.jpg.asset.json";
+import a3 from "@/assets/scapin.jpg.asset.json";
+import a4 from "@/assets/scapin-intense.jpg.asset.json";
+import a5 from "@/assets/amour.jpg.asset.json";
+import a6 from "@/assets/villette.jpg.asset.json";
+import a7 from "@/assets/mon-amie.jpg.asset.json";
+import a8 from "@/assets/paradis.jpg.asset.json";
+import a9 from "@/assets/elegance.jpg.asset.json";
+import a10 from "@/assets/desir.jpg.asset.json";
+import a11 from "@/assets/iconique.jpg.asset.json";
+import a12 from "@/assets/iconique-intense.jpg.asset.json";
+import a13 from "@/assets/flaneur.jpg.asset.json";
+import a14 from "@/assets/charmeur.jpg.asset.json";
+import a15 from "@/assets/hotel.jpg.asset.json";
+import a16 from "@/assets/experience.jpg.asset.json";
+import a17 from "@/assets/jardin.jpg.asset.json";
+import a18 from "@/assets/jardin-rose.jpg.asset.json";
+import a19 from "@/assets/lotion.jpg.asset.json";
+import a20 from "@/assets/gift.jpg.asset.json";
 
-export const categorias = [
-  "Roupas",
-  "Acessórios",
-  "Buquês",
-  "Cestas",
-  "Café da manhã",
-  "Presentes",
-  "Xerox / Impressões",
-  "Outros",
-] as const;
-
+export type Produto = { id: string; nome: string; categoria: string; descricao: string; detalhes: string[]; imagem: string };
+export const categorias = ["Femininos", "Masculinos", "Para compartilhar", "Corpo & banho", "Presentes"] as const;
 export const produtos: Produto[] = [
-  {
-    id: "roupas-01",
-    nome: "Vestidos e blusas",
-    categoria: "Roupas",
-    descricao: "Peças femininas para o dia a dia e ocasiões especiais.",
-    detalhes: ["Vários modelos e tamanhos", "Consulte disponibilidade de cores"],
-    imagem: "/assets/agat/produtos/roupas-01.jpg",
-  },
-  {
-    id: "roupas-02",
-    nome: "Roupas em geral",
-    categoria: "Roupas",
-    descricao: "Coleção variada de roupas femininas, masculinas e infantis.",
-    detalhes: ["Novidades toda semana", "Atendimento personalizado na loja"],
-    imagem: "/assets/agat/loja/fachada.png",
-  },
-  {
-    id: "acessorios-01",
-    nome: "Acessórios",
-    categoria: "Acessórios",
-    descricao: "Bolsas, colares, brincos e óculos para completar o look.",
-    detalhes: ["Peças selecionadas", "Ótimos para presente"],
-    imagem: "/assets/agat/produtos/acessorios-01.jpg",
-  },
-  {
-    id: "buque-01",
-    nome: "Buquê de rosas",
-    categoria: "Buquês",
-    descricao: "Buquê de rosas vermelhas com embalagem elegante e laço.",
-    detalhes: ["Montado no dia", "Cartão com mensagem opcional"],
-    imagem: "/assets/agat/produtos/buque-01.jpg",
-  },
-  {
-    id: "cesta-01",
-    nome: "Cesta de chocolates com pelúcia",
-    categoria: "Cestas",
-    descricao: "Cesta recheada de chocolates variados com urso de pelúcia.",
-    detalhes: ["Tamanhos P, M e G", "Personalize os chocolates"],
-    imagem: "/assets/agat/produtos/cesta-01.png",
-  },
-  {
-    id: "cafe-01",
-    nome: "Cesta de café da manhã",
-    categoria: "Café da manhã",
-    descricao: "Pães, frutas, sucos, café e acompanhamentos para surpreender.",
-    detalhes: ["Entrega combinada por WhatsApp", "Itens podem variar"],
-    imagem: "/assets/agat/produtos/cafe-01.jpg",
-  },
-  {
-    id: "presentes-01",
-    nome: "Presentes especiais",
-    categoria: "Presentes",
-    descricao: "Caixas de presente montadas com pelúcia, chocolates e mimos.",
-    detalhes: ["Embalagem para presente", "Monte do seu jeito"],
-    imagem: "/assets/agat/produtos/presentes-01.jpg",
-  },
-  {
-    id: "mensagem-01",
-    nome: "Mensagem ao vivo e pelo telefone",
-    categoria: "Outros",
-    descricao: "Serenata e mensagens declamadas ao vivo ou por telefone.",
-    detalhes: ["Ao vivo ou por telefone", "Combine data e horário"],
-    imagem: "/assets/agat/produtos/mensagem-01.jpg",
-  },
-  {
-    id: "xerox-01",
-    nome: "Xerox e impressões",
-    categoria: "Xerox / Impressões",
-    descricao: "Cópias, impressões e serviços de papelaria.",
-    detalhes: ["Preto e branco ou colorido", "Impressão de documentos e fotos"],
-    imagem: "/assets/agat/produtos/xerox-01.jpg",
-  },
+  { id: "madeleine", nome: "Madeleine 862", categoria: "Femininos", descricao: "Floriental gourmand com tuberosa, framboesa e baunilha.", detalhes: ["Eau de parfum · 75 ml", "Código 82061"], imagem: a0.url },
+  { id: "pistacherie", nome: "Madeleine 862 La Pistacherie", categoria: "Femininos", descricao: "Pistache, tuberosa e baunilha em uma fragrância floriental gourmand.", detalhes: ["Eau de parfum · 75 ml", "Código 57965"], imagem: a1.url },
+  { id: "chocolatine", nome: "Madeleine 862 La Chocolatine", categoria: "Femininos", descricao: "A cremosidade das flores brancas encontra o calor do chocolate.", detalhes: ["Eau de parfum · 75 ml", "Edição limitada · Código 95830"], imagem: a2.url },
+  { id: "scapin", nome: "Scapin 245", categoria: "Femininos", descricao: "Um brinde às mulheres empoderadas.", detalhes: ["Eau de parfum · 75 ml", "Código 85826"], imagem: a3.url },
+  { id: "scapin-intense", nome: "Scapin 245 Intense", categoria: "Femininos", descricao: "Celebre a vida na melhor companhia: você.", detalhes: ["Eau de parfum · 75 ml", "Código 51783"], imagem: a4.url },
+  { id: "amour", nome: "L’Amour-Esse 142", categoria: "Femininos", descricao: "Abra-se para o romance com uma assinatura O.U.i.", detalhes: ["Eau de parfum · 75 ml", "Coleção O.U.i Paris"], imagem: a5.url },
+  { id: "villette", nome: "La Villette 470", categoria: "Femininos", descricao: "A fragrância dos momentos especiais.", detalhes: ["Eau de parfum · 75 ml", "Coleção O.U.i Paris"], imagem: a6.url },
+  { id: "mon-amie", nome: "Mon Amie 037", categoria: "Femininos", descricao: "A cumplicidade da sua melhor amiga traduzida em fragrância.", detalhes: ["Eau de parfum · 75 ml", "Coleção O.U.i Paris"], imagem: a7.url },
+  { id: "paradis", nome: "Paradis Rouge", categoria: "Femininos", descricao: "A grandiosidade está ao seu alcance.", detalhes: ["Eau de parfum · 75 ml", "Coleção O.U.i Paris"], imagem: a8.url },
+  { id: "elegance", nome: "Élégance Royale 115", categoria: "Femininos", descricao: "A elegância de celebrar todos os momentos do seu jeito.", detalhes: ["Eau de parfum · 75 ml", "Coleção O.U.i Paris"], imagem: a9.url },
+  { id: "desir", nome: "Désir Parisien 750", categoria: "Para compartilhar", descricao: "A intensidade de uma noite em Paris, nas versões Pour Femme e Pour Homme.", detalhes: ["Eau de parfum · 75 ml", "Escolha a versão ao fazer seu pedido"], imagem: a10.url },
+  { id: "iconique", nome: "Iconique 001", categoria: "Masculinos", descricao: "Revele sua essência inigualável.", detalhes: ["Eau de parfum · 75 ml", "Código 82064"], imagem: a11.url },
+  { id: "iconique-intense", nome: "Iconique 001 Intense", categoria: "Masculinos", descricao: "Deixe a noite revelar sua essência.", detalhes: ["Eau de parfum · 75 ml", "Código 51991"], imagem: a12.url },
+  { id: "flaneur", nome: "Le Flâneur 020", categoria: "Masculinos", descricao: "Sinta o frescor e viva cada segundo com liberdade.", detalhes: ["Eau de parfum · 75 ml", "Código 56488"], imagem: a13.url },
+  { id: "charmeur", nome: "Le Charmeur 250", categoria: "Masculinos", descricao: "Charme é essência. Descubra a fragrância O.U.i.", detalhes: ["Eau de parfum · 75 ml", "Coleção O.U.i Paris"], imagem: a14.url },
+  { id: "hotel", nome: "Hôtel de Ville 193", categoria: "Masculinos", descricao: "Um convite à leveza do dia a dia.", detalhes: ["Eau de parfum · 75 ml", "Código 94704"], imagem: a15.url },
+  { id: "experience", nome: "L’Expérience 706", categoria: "Masculinos", descricao: "Saia do automático com novas experiências.", detalhes: ["Eau de parfum · 75 ml", "Coleção O.U.i Paris"], imagem: a16.url },
+  { id: "jardin", nome: "Jardin de Grasse", categoria: "Para compartilhar", descricao: "Aproveite um momento só seu.", detalhes: ["Eau de parfum · 100 ml", "Código 51787"], imagem: a17.url },
+  { id: "jardin-rose", nome: "Jardin de Grasse Rose", categoria: "Para compartilhar", descricao: "Deixe a irreverência te surpreender.", detalhes: ["Eau de parfum · 100 ml", "Código 51782"], imagem: a18.url },
+  { id: "lotion", nome: "Madeleine 862 Loção Corporal", categoria: "Corpo & banho", descricao: "Loção hidratante desodorante corporal de textura leve e rápida absorção.", detalhes: ["400 ml", "Código 83823"], imagem: a19.url },
+  { id: "gift", nome: "Presente Iconique 001", categoria: "Presentes", descricao: "Uma seleção O.U.i para presentear com uma experiência de afeto.", detalhes: ["Eau de parfum · 30 ml", "Consulte a composição no catálogo · Código 97988"], imagem: a20.url },
 ];
