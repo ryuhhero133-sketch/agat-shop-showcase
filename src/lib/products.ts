@@ -19,10 +19,33 @@ import a17 from "@/assets/jardin.jpg.asset.json";
 import a18 from "@/assets/jardin-rose.jpg.asset.json";
 import a19 from "@/assets/lotion.jpg.asset.json";
 import a20 from "@/assets/gift.jpg.asset.json";
+import { produtosCatalogo } from "@/lib/catalog-products";
 
-export type Produto = { id: string; nome: string; categoria: string; descricao: string; detalhes: string[]; imagem: string };
-export const categorias = ["Femininos", "Masculinos", "Para compartilhar", "Corpo & banho", "Presentes"] as const;
-export const produtos: Produto[] = [
+export type Produto = {
+  id: string;
+  nome: string;
+  marca: string;
+  categoria: string;
+  descricao: string;
+  detalhes: string[];
+  imagem: string;
+  catalogoId?: string;
+  pagina?: number;
+};
+
+type ProdutoSemMarca = Omit<Produto, "marca">;
+
+export const categorias = [
+  "Femininos",
+  "Masculinos",
+  "Para compartilhar",
+  "Corpo & banho",
+  "Presentes",
+  "Casa",
+  "Outros produtos",
+] as const;
+
+const produtosOui: ProdutoSemMarca[] = [
   { id: "madeleine", nome: "Madeleine 862", categoria: "Femininos", descricao: "Floriental gourmand com tuberosa, framboesa e baunilha.", detalhes: ["Eau de parfum · 75 ml", "Código 82061"], imagem: a0.url },
   { id: "pistacherie", nome: "Madeleine 862 La Pistacherie", categoria: "Femininos", descricao: "Pistache, tuberosa e baunilha em uma fragrância floriental gourmand.", detalhes: ["Eau de parfum · 75 ml", "Código 57965"], imagem: a1.url },
   { id: "chocolatine", nome: "Madeleine 862 La Chocolatine", categoria: "Femininos", descricao: "A cremosidade das flores brancas encontra o calor do chocolate.", detalhes: ["Eau de parfum · 75 ml", "Edição limitada · Código 95830"], imagem: a2.url },
@@ -45,3 +68,12 @@ export const produtos: Produto[] = [
   { id: "lotion", nome: "Madeleine 862 Loção Corporal", categoria: "Corpo & banho", descricao: "Loção hidratante desodorante corporal de textura leve e rápida absorção.", detalhes: ["400 ml", "Código 83823"], imagem: a19.url },
   { id: "gift", nome: "Presente Iconique 001", categoria: "Presentes", descricao: "Uma seleção O.U.i para presentear com uma experiência de afeto.", detalhes: ["Eau de parfum · 30 ml", "Consulte a composição no catálogo · Código 97988"], imagem: a20.url },
 ];
+
+export const produtos: Produto[] = [
+  ...produtosCatalogo.slice(0, 4),
+  ...produtosOui.map((produto) => ({ ...produto, marca: "O.U.i Paris" })),
+  ...produtosCatalogo.slice(4),
+];
+
+/** Marcas presentes no catálogo, na ordem em que aparecem nos produtos. */
+export const marcas: string[] = Array.from(new Set(produtos.map((produto) => produto.marca)));

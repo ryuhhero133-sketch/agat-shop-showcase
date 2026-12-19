@@ -70,7 +70,9 @@ export function CartSheet({
                 />
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium">{p.nome}</p>
-                  <p className="truncate text-xs text-muted-foreground">{p.categoria}</p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    {p.marca} · {p.categoria}
+                  </p>
                   <div className="mt-2 flex items-center gap-2">
                     <button
                       type="button"
@@ -105,6 +107,17 @@ export function CartSheet({
         </div>
 
         <div className="space-y-2 border-t border-border p-4">
+          <Button variant="outline" className="w-full" disabled={!carrinho.length}
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(montarMensagemPedido(carrinho));
+                toast.success("Pedido copiado para enviar por mensagem.");
+              } catch {
+                toast.error("O navegador não permitiu copiar o pedido.");
+              }
+            }}>
+            Copiar pedido
+          </Button>
           <Button
             className="w-full"
             size="lg"
@@ -113,7 +126,9 @@ export function CartSheet({
           >
             ENVIAR PEDIDO PELO WHATSAPP
           </Button>
-          {!agatConfig.whatsapp && <p className="text-center text-xs text-muted-foreground">Novo WhatsApp em breve.</p>}
+          {!agatConfig.whatsapp && (
+            <p className="text-center text-xs text-muted-foreground">Novo WhatsApp em breve.</p>
+          )}
           <Button
             variant="outline"
             className="w-full"

@@ -4,7 +4,7 @@ export const agatConfig = {
   slogan: "Perfumaria",
   descricao: "Fragrâncias que revelam a sua essência.",
   telefones: [] as string[],
-  whatsapp: "",
+  whatsapp: "5581988541712",
   endereco: "",
   instagram: "",
   horarios: [] as { dias: string; horario: string }[],

@@ -5,9 +5,9 @@ import { produtos } from "./products";
 export function montarMensagemPedido(itens: { id: string; qtd: number }[]) {
   const linhas = itens.map((item, i) => {
     const p = produtos.find((prod) => prod.id === item.id);
-    const nome = p ? p.nome : item.id;
-    const categoria = p ? ` (${p.categoria})` : "";
-    return `${i + 1}. ${nome}${categoria} — Quantidade: ${item.qtd}`;
+    const nome = p ? `${p.nome} (${p.marca} • ${p.categoria})` : item.id;
+    const codigo = p?.detalhes.find((d) => /^Código\s/i.test(d));
+    return `${i + 1}. ${nome} — Quantidade: ${item.qtd}${codigo ? ` • ${codigo}` : ""}`;
   });
 
   return [

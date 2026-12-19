@@ -1,4 +1,4 @@
-import { Heart, Plus } from "lucide-react";
+import { ArrowUpRight, Heart, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -8,6 +8,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useAgatStore } from "@/lib/agat-store";
+import { catalogos } from "@/lib/catalogs";
 import type { Produto } from "@/lib/products";
 
 export function ProductDialog({
@@ -18,6 +19,9 @@ export function ProductDialog({
   onClose: () => void;
 }) {
   const { adicionar, alternarFavorito, ehFavorito } = useAgatStore();
+  const catalogo = produto?.catalogoId
+    ? catalogos.find((item) => item.id === produto.catalogoId)
+    : undefined;
 
   return (
     <Dialog open={!!produto} onOpenChange={(open) => !open && onClose()}>
@@ -33,8 +37,10 @@ export function ProductDialog({
               className="aspect-square w-full rounded-md object-contain bg-[var(--image-surface)]"
             />
             <DialogHeader>
+              {produto.imagem.includes("/colecao-") && <p className="text-xs text-muted-foreground">Imagem da coleção · página {produto.pagina} do catálogo.</p>}
+              {produto.imagem.includes("/capas/") && <p className="text-xs text-muted-foreground">Capa do catálogo. Consulte a página {produto.pagina} para ver o produto.</p>}
               <span className="text-[11px] tracking-widest text-primary uppercase">
-                {produto.categoria}
+                {produto.marca} · {produto.categoria}
               </span>
               <DialogTitle className="text-xl">{produto.nome}</DialogTitle>
               <DialogDescription>{produto.descricao}</DialogDescription>
@@ -48,6 +54,18 @@ export function ProductDialog({
                 </li>
               ))}
             </ul>
+
+            {catalogo && produto.pagina && (
+              <Button asChild variant="link" className="h-auto justify-start px-0 text-xs">
+                <a
+                  href={`${catalogo.arquivo}#page=${produto.pagina}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Ver no catálogo {catalogo.titulo} (pág. {produto.pagina}) <ArrowUpRight />
+                </a>
+              </Button>
+            )}
 
             <div className="flex flex-wrap gap-2">
               <Button
