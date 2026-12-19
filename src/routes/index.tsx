@@ -1,14 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  Search,
-  X,
-  ArrowUpRight,
-  BookOpen,
-  Download,
-  Flower2,
-  Gift,
-  Sparkles,
-} from "lucide-react";
+import { Search, X, Flower2, Gift, Sparkles, MessageCircle } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { CartSheet } from "@/components/agat/cart-sheet";
 import { Atendente } from "@/components/agat/atendente";
@@ -20,6 +11,7 @@ import { SiteHeader } from "@/components/agat/site-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AgatStoreProvider, useAgatStore } from "@/lib/agat-store";
+import { whatsappLink } from "@/lib/agat-config";
 import { catalogos } from "@/lib/catalogs";
 import { categorias, marcas, produtos, type Produto } from "@/lib/products";
 
@@ -59,7 +51,6 @@ function Home() {
   const [somenteFavoritos, setSomenteFavoritos] = useState(false);
   const [detalhe, setDetalhe] = useState<Produto | null>(null);
   const [carrinhoAberto, setCarrinhoAberto] = useState(false);
-  const [pdfAbertoId, setPdfAbertoId] = useState<string | null>(null);
   const [limite, setLimite] = useState(POR_PAGINA);
 
   useEffect(() => {
@@ -81,9 +72,6 @@ function Home() {
   }, [busca, categoria, marca, somenteFavoritos, favoritos]);
 
   const visiveis = lista.slice(0, limite);
-  const catalogoAberto = pdfAbertoId
-    ? catalogos.find((catalogo) => catalogo.id === pdfAbertoId)
-    : undefined;
 
   const limparFiltros = () => {
     setBusca("");
@@ -241,18 +229,22 @@ function Home() {
               <div>
                 <p className="text-[10px] uppercase text-primary">Catálogos completos</p>
                 <h2 className="mt-3 font-display text-4xl sm:text-5xl">
-                  Folheie nossas <em>coleções.</em>
+                  Peça seu <em>catálogo.</em>
                 </h2>
                 <p className="mt-3 max-w-xl text-xs leading-relaxed text-muted-foreground">
-                  Catálogos originais das marcas parceiras para você descobrir cada fragrância,
-                  presente e novidade.
+                  Fale com a loja pelo WhatsApp para consultar o catálogo de cada marca e tirar
+                  dúvidas sobre produtos, valores e disponibilidade.
                 </p>
               </div>
             </div>
 
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
               {catalogos.map((cat) => {
-                const aberto = pdfAbertoId === cat.id;
+                const link = whatsappLink(
+                  `Paz do Senhor! Gostaria de consultar o catálogo ${cat.titulo}${
+                    cat.ciclo ? ` (${cat.ciclo})` : ""
+                  }.`,
+                );
                 return (
                   <article
                     key={cat.id}
@@ -280,35 +272,15 @@ function Home() {
                     <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-muted-foreground">
                       {cat.descricao}
                     </p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      <Button
-                        size="sm"
-                        onClick={() => setPdfAbertoId(aberto ? null : cat.id)}
-                        aria-expanded={aberto}
-                        className="flex-1"
-                      >
-                        <BookOpen />
-                        {aberto ? "Fechar" : "Folhear"}
-                      </Button>
-                      <Button asChild size="icon" variant="outline">
+                    <div className="mt-auto pt-4">
+                      <Button asChild size="sm" className="w-full">
                         <a
-                          href={cat.arquivo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Abrir PDF do catálogo ${cat.titulo}`}
-                          title="Abrir PDF"
+                          href={link ?? "#contato"}
+                          target={link ? "_blank" : undefined}
+                          rel={link ? "noopener noreferrer" : undefined}
+                          aria-label={`Chamar a loja no WhatsApp sobre o catálogo ${cat.titulo}`}
                         >
-                          <ArrowUpRight />
-                        </a>
-                      </Button>
-                      <Button asChild size="icon" variant="ghost">
-                        <a
-                          href={cat.arquivo}
-                          download={cat.download}
-                          aria-label={`Baixar catálogo ${cat.titulo}`}
-                          title="Baixar catálogo"
-                        >
-                          <Download />
+                          <MessageCircle /> Chamar no WhatsApp
                         </a>
                       </Button>
                     </div>
@@ -316,29 +288,6 @@ function Home() {
                 );
               })}
             </div>
-
-            {catalogoAberto && (
-              <div className="mt-8">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="text-xs text-muted-foreground">
-                    Catálogo {catalogoAberto.titulo} · {catalogoAberto.ciclo}
-                  </p>
-                  <Button variant="ghost" size="sm" onClick={() => setPdfAbertoId(null)}>
-                    Fechar <X />
-                  </Button>
-                </div>
-                <iframe
-                  key={catalogoAberto.id}
-                  src={catalogoAberto.arquivo}
-                  title={`Catálogo completo ${catalogoAberto.titulo}`}
-                  className="mt-3 h-[75vh] min-h-96 w-full rounded-md border border-border bg-card"
-                />
-                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                  Se o PDF não aparecer, use “Abrir PDF”. Os preços e condições exibidos
-                  são os do catálogo original e devem ser confirmados com a loja.
-                </p>
-              </div>
-            )}
           </div>
         </section>
 
